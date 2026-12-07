@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { CalendarHeart, MapPin, Heart } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Heart } from 'lucide-react';
 
 export default function App() {
   const [opened, setOpened] = useState(false);
@@ -55,26 +55,24 @@ export default function App() {
   }
 
   return (
-    <main className="w-full bg-[#F4EDE1]">
-      {/* Hero Section */}
-      <section className="min-h-[100svh] relative flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+    <main className="w-full bg-[#F4EDE1] overflow-hidden">
+      <section className="min-h-[100svh] relative flex flex-col items-center justify-center p-6 text-center">
         <motion.div 
           initial={{ opacity: 0, scale: 1.05 }} 
           animate={{ opacity: 1, scale: 1 }} 
           transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 z-0"
         >
-          {/* O fundo do heroi utilizará a imagem do convite em CSS caso eles adicionem em public */}
-          <div className="absolute inset-0 bg-[url('/Convite%20de%20casamento%20floral%20com%20foto%20do%20casal.png')] bg-cover bg-center opacity-30 mix-blend-multiply"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#F4EDE1]"></div>
+          <div className="absolute inset-0 bg-[url('/IMG_2262.jpg')] bg-cover bg-center opacity-40 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F4EDE1]/50 via-transparent to-[#F4EDE1]"></div>
         </motion.div>
 
-        <div className="z-10 mt-20">
+        <div className="z-10 mt-32">
           <motion.div 
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 1.5 }}
             className="text-5xl md:text-7xl font-caligrafia text-[#9B793A] mb-4"
           >
-            Maria Eduarda <br/><span className="text-3xl md:text-5xl">&</span><br/> Lucas Freire
+            Maria Eduarda <br/><span className="text-3xl md:text-5xl font-titulo">&</span><br/> Lucas Freire
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 1.5 }}>
             <p className="font-titulo italic text-lg text-[#51462F] max-w-sm mx-auto mb-8">
@@ -87,8 +85,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Countdown Section */}
-      <section className="py-24 px-6 flex flex-col items-center justify-center text-center">
+      <section className="py-24 px-6 flex flex-col items-center justify-center text-center relative z-10 bg-[#F4EDE1]">
         <h2 className="font-titulo text-3xl text-[#51462F] mb-2">O dia em que seremos um</h2>
         <p className="italic font-titulo text-[#8D233D] mb-12">Cada segundo nos aproxima do nosso para sempre.</p>
         
@@ -107,10 +104,12 @@ export default function App() {
         </div>
       </section>
       
-      {/* Footer */}
-      <section className="py-32 px-6 text-center">
+      <section className="py-32 px-6 text-center relative z-10 bg-[#F4EDE1]">
         <div className="font-caligrafia text-4xl text-[#9B793A] mb-4">Até o nosso grande dia</div>
         <div className="text-sm tracking-widest text-[#51462F] font-titulo">01 . 05 . 2027</div>
+        <div className="mt-8 flex justify-center">
+             <Heart size={24} className="text-[#9B793A]" fill="#9B793A" />
+        </div>
       </section>
     </main>
   );
